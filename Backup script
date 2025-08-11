@@ -1,0 +1,86 @@
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "Kid Hub"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 400, 0, 250)
+mainFrame.Position = UDim2.new(0.5, -200, 0.5, -125)
+mainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Parent = screenGui
+
+-- Left Menu (หมวดหมู่)
+local menuFrame = Instance.new("Frame")
+menuFrame.Size = UDim2.new(0, 100, 1, 0)
+menuFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+menuFrame.Parent = mainFrame
+
+-- Right Content (พื้นที่ปุ่มย่อย)
+local contentFrame = Instance.new("Frame")
+contentFrame.Size = UDim2.new(1, -100, 1, 0)
+contentFrame.Position = UDim2.new(0, 100, 0, 0)
+contentFrame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+contentFrame.Parent = mainFrame
+
+-- ฟังก์ชันล้างปุ่มใน contentFrame
+local function clearContent()
+	for _, v in pairs(contentFrame:GetChildren()) do
+		if v:IsA("TextButton") then
+			v:Destroy()
+		end
+	end
+end
+
+-- ฟังก์ชันสร้างปุ่มย่อย
+local function createContentButton(name, callback)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0, 180, 0, 40)
+	btn.Position = UDim2.new(0, 10, 0, (#contentFrame:GetChildren()-1) * 45 + 10)
+	btn.Text = name
+	btn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.Parent = contentFrame
+	btn.MouseButton1Click:Connect(callback)
+end
+
+-- ปุ่มหมวดหมู่ "เกม"
+local gameCategoryButton = Instance.new("TextButton")
+gameCategoryButton.Size = UDim2.new(1, 0, 0, 40)
+gameCategoryButton.Position = UDim2.new(0, 0, 0, 10)
+gameCategoryButton.Text = "เกม"
+gameCategoryButton.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+gameCategoryButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+gameCategoryButton.Parent = menuFrame
+
+gameCategoryButton.MouseButton1Click:Connect(function()
+	clearContent()
+	createContentButton("99day", function()
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/VapeVoidware/VW-Add/main/nightsintheforest.lua", true))()
+	end)
+	createContentButton("forsaken", function()
+		loadstring(game:HttpGet('https://raw.githubusercontent.com/SUNRTX22/beekar/refs/heads/Showpopup/ForsakenV2.0_LoaderByOcyBUXHUB'))()
+	end)
+end)
+
+-- ปุ่ม Toggle เปิด/ปิด Hub
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 100, 0, 30)
+toggleButton.Position = UDim2.new(0, 10, 0, 10)
+toggleButton.Text = "Hide Hub"
+toggleButton.BackgroundColor3 = Color3.fromRGB(100, 0, 0)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.Parent = screenGui
+
+local isVisible = true
+toggleButton.MouseButton1Click:Connect(function()
+	isVisible = not isVisible
+	mainFrame.Visible = isVisible
+	toggleButton.Text = isVisible and "Hide Hub" or "Show Hub"
+end)
